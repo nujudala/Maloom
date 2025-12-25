@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>موقع معلوم</title>
+
+    <!-- خطوط وخامات بسيطة -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #0b0f12;
+        --card: #0f1720;
+        --muted: #9aa6b2;
+        --accent: #ec644c;
+        --accent-2: #00c2a8;
+        --glass: rgba(255, 255, 255, 0.03);
+        --success: #2ee6b1;
+        --danger: #ff6b6b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        background: linear-gradient(180deg, #06070a 0%, #0a0d11 100%);
+        color: #e6eef6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        padding: 28px;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 420px 1fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      header {
+        grid-column: 1 / -1;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--accent), #4c2bff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: white;
+        box-shadow: 0 6px 24px rgba(76, 43, 255, 0.18);
+      }
+      h1 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      p.lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      /* اللوحة اليسارية (inputs) */
+      .card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        border-radius: 12px;
+        padding: 18px;
+        box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.03);
+      }
+      label.small {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .file-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .file-input {
+        flex: 1;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--glass);
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .btn {
+        background: linear-gradient(90deg, var(--accent), #674cff);
+        color: white;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(76, 43, 255, 0.12);
+      }
+      .btn.ghost {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        color: var(--muted);
+        box-shadow: none;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      input[type="text"],
+      input[type="password"],
+      input[type="url"] {
+        width: 100%;
+        padding: 10px 12px;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        color: var(--muted);
+        border-radius: 8px;
+      }
+
+      .small-note {
+        font-size: 12px;
+        color: #90a0ad;
+        margin-top: 8px;
+      }
+
+      /* اللوحة اليمنى (النتائج) */
+      .output {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-height: 420px;
+      }
+      .panel-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .panel-body {
+        padding: 14px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.015),
+          rgba(255, 255, 255, 0.01)
+        );
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.025);
+        min-height: 160px;
+        max-height: 520px;
+        overflow: auto;
+      }
+      pre.result {
+        white-space: pre-wrap;
+        margin: 0;
+        color: #dfefff;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .tag {
+        font-size: 12px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.02);
+        padding: 6px 8px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.02);
+      }
+
+      /* status */
+      .status {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent-2);
+        box-shadow: 0 6px 18px rgba(0, 194, 168, 0.08);
+      }
+
+      /* utilities */
+      .spaced {
+        margin-top: 10px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .copy-btn {
+        padding: 8px 10px;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        color: var(--muted);
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      footer {
+        grid-column: 1/-1;
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      @media (max-width: 980px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand">
+          <div class="logo">م</div>
+          <div>
+            <h1>معلوم</h1>
+            <p class="lead">مساعد في مراجعة البروشورات</p>
+          </div>
+        </div>
+
+        <div style="text-align: right">
+          <div class="small-note">
+            نسخة للاستخدام الشخصي — أدخلي مفتاح OpenAI مؤقتاً عند التشغيل.
+          </div>
+        </div>
+      </header>
+
+      <!-- === لوحة الرفع والتحكم (يسار) === -->
+      <div class="card">
+        <label class="small">اختار ملفات PDF</label>
+
+        <div class="file-row">
+          <input
+            id="brochureInput"
+            class="file-input"
+            type="file"
+            accept="application/pdf"
+          />
+        </div>
+
+        <div class="file-row">
+          <input
+            id="deedInput"
+            class="file-input"
+            type="file"
+            accept="application/pdf"
+          />
+        </div>
+
+        <label class="small" style="margin-top: 6px"
+          >مفتاح OpenAI (خاص بك)</label
+        >
+        <input
+          id="apiKeyInput"
+          type="password"
+          placeholder="أدخل مفتاح OpenAI هنا (مثال: sk-...)"
+        />
+
+        <div class="controls spaced">
+          <button id="startBtn" class="btn">ابدأ المراجعة</button>
+          <button
+            id="loadSampleBtn"
+            class="btn ghost"
+            title="تحميل ملف العينة الذي رفعتهِ سابقاً"
+          >
+            تحميل عيّنة (PDF)
+          </button>
+          <button id="clearBtn" class="btn ghost">مسح الحقول</button>
+        </div>
+
+        <div class="small-note spaced">
+          يمكنك تجربة بسرعة: إذا تحبّ، استخدم زر "تحميل عيّنة" لتحميل الملف الذي
+          رفعه سابقًا.
+        </div>
+
+        <div style="margin-top: 12px">
+          <div class="tags">
+            <div class="tag">تَصحيح لغوي</div>
+            <div class="tag">مقارنة مع جدول الصكوك</div>
+            <div class="tag">عرض التعديلات</div>
+          </div>
+        </div>
+
+        <div class="small-note spaced muted">
+          ملاحظة أمان: هذا التطبيق مخصّص للاستعمال الشخصي فقط لموظفين شركة
+          افعال. لا ترفع المفتاح إلى موقع عام.
+        </div>
+      </div>
+
+      <!-- === لوحة النتائج (يمين) === -->
+      <div class="output">
+        <div class="card">
+          <div class="panel-title">
+            <div>
+              <strong>تنفيذ المراجعة</strong>
+              <div class="muted" style="font-size: 13px">
+                شجّعي النموذج على مخرجات JSON منسق إن رغبة.
+              </div>
+            </div>
+            <div class="status">
+              <span
+                class="dot"
+                id="statusDot"
+                style="background: #6b7280"
+              ></span
+              ><span id="statusText">جاهز</span>
+            </div>
+          </div>
+
+          <div class="panel-body" id="log">
+            <pre class="result" id="logText">لم يتم تنفيذ أي عملية بعد.</pre>
+          </div>
+
+          <div
+            style="
+              display: flex;
+              justify-content: flex-end;
+              gap: 8px;
+              margin-top: 10px;
+            "
+          >
+            <button class="copy-btn" id="copyLogBtn">نسخ السجل</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="panel-title">
+            <strong>البروشور النهائي (بعد المراجعة)</strong>
+            <div class="muted">نسخة جاهزة للطباعة/الطباعة الرقمية</div>
+          </div>
+          <div class="panel-body" id="finalPanel">
+            <pre class="result" id="finalText">لا توجد نتيجة بعد.</pre>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: flex-end;
+              gap: 8px;
+              margin-top: 8px;
+            "
+          >
+            <button class="copy-btn" id="copyFinalBtn">نسخ النص</button>
+            <button class="copy-btn" id="downloadFinalBtn">حفظ كملف نصي</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="panel-title">
+            <strong>قائمة الأخطاء / الملاحظات</strong>
+            <div class="muted">تفاصيل الاختلافات التي وجدها النموذج</div>
+          </div>
+          <div class="panel-body" id="issuesPanel">
+            <pre class="result" id="issuesText">لا توجد ملاحظات بعد.</pre>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: flex-end;
+              gap: 8px;
+              margin-top: 8px;
+            "
+          >
+            <button class="copy-btn" id="copyIssuesBtn">نسخ الملاحظات</button>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div>مبنيّة بواسطة نُجود — نسخة شخصية</div>
+        <!-- <div class="muted">نصيحة: لتشغيل محلي استخدمي <code>python -m http.server 5500</code></div>-->
+      </footer>
+    </div>
+
+    <!-- pdf.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.9.179/pdf.min.js"></script>
+
+    <script>
+      // ------------------- إعدادات (قابلة للتعديل) -------------------
+      // ملاحظة: إن أردتِ استخدام ملف العينة الذي رفعتِه سابقاً، المسار المتوفر داخل بيئتك هو:
+      const SAMPLE_FILE_PATH = "/mnt/data/Web 1920 – 1_251119_142708.pdf"; // تم رفعه مسبقاً في نفس الجلسة
+      // (المسار أعلاه مذكور لتجربة داخل بيئة التطوير؛ في المتصفح سيعمل فقط إذا قدّمته عبر خادم يوفّر هذا المسار)
+
+      // نموذج التعليمات الافتراضي (قابلة للتعديل لاحقاً)
+      function buildReviewPrompt(brochureText, deedText) {
+        return `أنت مساعد خبير في مراجعة البروشورات العقارية. قارن بين "نص البروشور" و"نص جدول الصكوك".
+المطلوب:
+1) اكتشف وعلّق على أي اختلاف في الأسماء، أرقام الصكوك، المساحات، التواريخ، العناوين.
+2) أصلح الأخطاء الإملائية وقدم نسخة البروشور محسّنة لغوياً دون تغيير الحقائق.
+3) أخرج النتيجة بصيغة JSON مع المفاتيح التالية:
+{
+  "final_brochure": "<النص النهائي بعد التصحيح>",
+  "issues": [ { "type": "mismatch|typo|missing", "field": "...", "brochure_value": "...", "deed_value": "...", "note": "..." } ]
+}
+أجب فقط بالـ JSON صراحة دون شروحات إضافية. الآن نص البروشور:
+"""${brochureText}"""
+ثم نص جدول الصكوك:
+"""${deedText}"""`;
+      }
+
+      // ---------- أدوات مساعدة لاستخراج النص من PDF ----------
+      async function extractTextFromPdfFile(file) {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        let fullText = "";
+        for (let p = 1; p <= pdf.numPages; p++) {
+          const page = await pdf.getPage(p);
+          const content = await page.getTextContent();
+          const pageText = content.items.map((i) => i.str).join(" ");
+          fullText += pageText + "\n\n";
+        }
+        return fullText.trim();
+      }
+
+      async function extractTextFromUrl(url) {
+        const r = await fetch(url);
+        const blob = await r.blob();
+        // تحويل blob إلى ملف مؤقت
+        const file = new File([blob], "sample.pdf", { type: blob.type });
+        return await extractTextFromPdfFile(file);
+      }
+
+      // ---------- استدعاء OpenAI Chat API (من المتصفح) ----------
+      async function callOpenAI(apiKey, prompt) {
+        const endpoint = "https://api.openai.com/v1/chat/completions";
+        const body = {
+          model: "gpt-4o-mini", // إن لم يكن متاحاً استبدليه بالنموذج المتاح لحسابك مثل "gpt-4o" أو "gpt-4o-mini-instruct" أو "gpt-4o-mini-2024"
+          messages: [
+            {
+              role: "system",
+              content: "أنت مساعد دقيق في مراجعة بيانات بروشورات عقارية.",
+            },
+            { role: "user", content: prompt },
+          ],
+          temperature: 0.0,
+          max_tokens: 2500,
+        };
+
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + apiKey,
+          },
+          body: JSON.stringify(body),
+        });
+
+        if (!res.ok) {
+          const text = await res.text();
+          throw new Error(`OpenAI API خطأ ${res.status}: ${text}`);
+        }
+        const data = await res.json();
+        // نتعامل مع التنسيق المتوقع من Chat Completions
+        const assistant =
+          (data.choices &&
+            data.choices[0] &&
+            data.choices[0].message &&
+            data.choices[0].message.content) ||
+          JSON.stringify(data);
+        return assistant;
+      }
+
+      // ---------- وظيفة تنفيذ المراجعة ----------
+      const ui = {
+        statusDot: document.getElementById("statusDot"),
+        statusText: document.getElementById("statusText"),
+        logText: document.getElementById("logText"),
+        finalText: document.getElementById("finalText"),
+        issuesText: document.getElementById("issuesText"),
+        brochureInput: document.getElementById("brochureInput"),
+        deedInput: document.getElementById("deedInput"),
+        apiKeyInput: document.getElementById("apiKeyInput"),
+        startBtn: document.getElementById("startBtn"),
+        loadSampleBtn: document.getElementById("loadSampleBtn"),
+        clearBtn: document.getElementById("clearBtn"),
+      };
+
+      function setStatus(text, color = "#6b7280") {
+        ui.statusText.textContent = text;
+        ui.statusDot.style.background = color;
+      }
+
+      function safeShowLog(txt) {
+        ui.logText.textContent = txt;
+      }
+
+      async function runReview(fromSample = false) {
+        try {
+          setStatus("جارٍ التحضير...", "#f59e0b");
+          ui.finalText.textContent = "...";
+          ui.issuesText.textContent = "...";
+          ui.logText.textContent = "جمع البيانات...";
+
+          const apiKey = ui.apiKeyInput.value.trim();
+          if (!apiKey) {
+            alert("أدخلي مفتاح OpenAI أولاً");
+            setStatus("بحاجة لمفتاح", "#ff6b6b");
+            return;
+          }
+
+          let brochureText = "",
+            deedText = "";
+
+          if (fromSample) {
+            safeShowLog("تحميل عيّنة من المسار: " + SAMPLE_FILE_PATH + " ...");
+            // حاول تحميل المسار مباشرة؛ قد يفشل إذا لم يتم توفير المسار عبر الخادم.
+            brochureText = await extractTextFromUrl(SAMPLE_FILE_PATH);
+            deedText = brochureText; // إذا كان الملف نفسه يحوي أمثلة متعددة، لكن عادة سترغبين برفع ملفاتك الخاصة.
+          } else {
+            const bfile = ui.brochureInput.files[0];
+            const dfile = ui.deedInput.files[0];
+            if (!bfile || !dfile) {
+              alert("يجب رفع ملف البروشور وملف جدول الصكوك");
+              setStatus("مفقود ملفات", "#ff6b6b");
+              return;
+            }
+
+            safeShowLog("جاري استخراج نص البروشور...");
+            brochureText = await extractTextFromPdfFile(bfile);
+
+            safeShowLog("جاري استخراج نص جدول الصكوك...");
+            deedText = await extractTextFromPdfFile(dfile);
+          }
+
+          setStatus("يتم إرسال البيانات للنموذج...", "#60a5fa");
+          safeShowLog(
+            "نص البروشور: " +
+              (brochureText.slice(0, 200).replace(/\n/g, " ") +
+                (brochureText.length > 200 ? " ...[مقتطف]" : ""))
+          );
+          // بناء الـ prompt
+          const prompt = buildReviewPrompt(brochureText, deedText);
+
+          // استدعاء OpenAI
+          setStatus("بانتظار رد النموذج...", "#7c5cff");
+          const assistantRaw = await callOpenAI(apiKey, prompt);
+
+          // عرض السجل الأولي
+          safeShowLog(
+            "استجابة النموذج (مباشر):\n\n" +
+              assistantRaw.slice(0, 2000) +
+              (assistantRaw.length > 2000 ? "\n\n...[محتوى طويل مخفف]" : "")
+          );
+          setStatus("يتم تحليل المخرجات...", "#34d399");
+
+          // نحاول تحليل الناتج كـ JSON
+          let parsed = null;
+          try {
+            parsed = JSON.parse(assistantRaw);
+          } catch (e) {
+            // محاولة استخراج JSON ضمن النص (في حال أضاف النموذج كلامًا قبل/بعد الـ JSON)
+            const jsonMatch = assistantRaw.match(/(\{[\s\S]*\})/);
+            if (jsonMatch) {
+              try {
+                parsed = JSON.parse(jsonMatch[1]);
+              } catch (e2) {
+                parsed = null;
+              }
+            }
+          }
+
+          if (parsed && parsed.final_brochure) {
+            ui.finalText.textContent = parsed.final_brochure;
+            ui.issuesText.textContent = Array.isArray(parsed.issues)
+              ? JSON.stringify(parsed.issues, null, 2)
+              : String(parsed.issues || "لا توجد ملاحظات");
+            setStatus("انتهت المراجعة — النتائج جاهزة", "#2ee6b1");
+          } else {
+            // إن لم نستطع استخراج JSON، نعرض النص الخام ونحاول فصل الأقسام يدوياً
+            ui.finalText.textContent = assistantRaw;
+            ui.issuesText.textContent =
+              "تعذّر استخراج JSON تلقائياً — راجعي النص النهائي أعلاه.";
+            setStatus("انتهت — راجع النتيجة الخام", "#fbbf24");
+          }
+        } catch (err) {
+          console.error(err);
+          safeShowLog("حدث خطأ: " + (err.message || err));
+          ui.finalText.textContent =
+            "حدث خطأ أثناء العملية. راجعي السجل أعلاه.";
+          ui.issuesText.textContent = "";
+          setStatus("خطأ", "#ff6b6b");
+          alert("خطأ: " + (err.message || err));
+        }
+      }
+
+      // ---------- أحداث الأزرار ----------
+      ui.startBtn.addEventListener("click", () => runReview(false));
+      ui.loadSampleBtn.addEventListener("click", () => {
+        // محاولة التحميل من SAMPLE_FILE_PATH (يعمل فقط إن وفّر الخادم ذلك المسار)
+        const ok = confirm(
+          "تحميل العيّنة من المسار المحلي: " +
+            SAMPLE_FILE_PATH +
+            "\n(يعمل فقط إن كان المسار متاحًا عبر خادم محلي)"
+        );
+        if (ok) runReview(true);
+      });
+
+      ui.clearBtn.addEventListener("click", () => {
+        ui.brochureInput.value = "";
+        ui.deedInput.value = "";
+        ui.apiKeyInput.value = "";
+        ui.finalText.textContent = "لا توجد نتيجة بعد.";
+        ui.issuesText.textContent = "لا توجد ملاحظات بعد.";
+        safeShowLog("تم المسح.");
+        setStatus("جاهز", "#6b7280");
+      });
+
+      // ---------- أزرار النسخ والتنزيل ----------
+      document
+        .getElementById("copyLogBtn")
+        .addEventListener("click", () =>
+          navigator.clipboard.writeText(ui.logText.textContent)
+        );
+      document
+        .getElementById("copyFinalBtn")
+        .addEventListener("click", () =>
+          navigator.clipboard.writeText(ui.finalText.textContent)
+        );
+      document
+        .getElementById("copyIssuesBtn")
+        .addEventListener("click", () =>
+          navigator.clipboard.writeText(ui.issuesText.textContent)
+        );
+      document
+        .getElementById("downloadFinalBtn")
+        .addEventListener("click", () => {
+          const blob = new Blob([ui.finalText.textContent], {
+            type: "text/plain;charset=utf-8",
+          });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "final_brochure.txt";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        });
+
+      // وضع حالة البداية
+      setStatus("جاهز", "#6b7280");
+      safeShowLog(
+        "جاهز لبدء المراجعة. ارفع ملفات PDF ثم اضغط 'ابدأ المراجعة'."
+      );
+    </script>
+  </body>
+</html>
